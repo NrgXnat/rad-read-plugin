@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Displays xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xdat/display.xsd" schema-element="rad:radiologyReadData" full-description="RadiologyRead" brief-description="RadiologyRead">
+       <Arc name="ASSESSOR">
+		<CommonField id="EXPT_ID" local-field="EXPT_ID"/>
+		<CommonField id="ASSESSED_EXPT_ID" local-field="SESSION_ID"/>
+       </Arc>
+       <Arc name="PET_ASSESSOR">
+		<CommonField id="EXPT_ID" local-field="EXPT_ID"/>
+		<CommonField id="ASSESSED_EXPT_ID" local-field="SESSION_ID"/>
+       </Arc>
+       <Arc name="PARTICIPANT_EXPERIMENT">
+                <CommonField id="PART_ID" local-field="SUBJECT_ID"/>
+                <CommonField id="DATE" local-field="IMG_DATE"/>
+                <CommonField id="EXPT_ID" local-field="EXPT_ID"/>
+       </Arc>	
+       <DisplayField id="EXPT_ID" header="ID" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.ID"/>
+		<HTML-Link>
+			<Property name="HREF" value="none"/>
+			<Property name="ONCLICK" value="return rpt('@Field1','rad:radiologyReadData','rad:radiologyReadData.ID');">
+				<InsertValue id="Field1" field="EXPT_ID"/>
+			</Property>
+		</HTML-Link>
+	</DisplayField>
+	<DisplayField id="RPT" header="ID" visible="true" image="true">
+		<Content type="sql">'/@WEBAPP/images/r.gif'::text</Content>
+		<HTML-Link>
+			<Property name="HREF" value="none"/>
+			<Property name="ONCLICK" value="return rpt('@Field1','rad:radiologyReadData','rad:radiologyReadData.ID');">
+				<InsertValue id="Field1" field="EXPT_ID"/>
+			</Property>
+		</HTML-Link>
+	</DisplayField>
+	<DisplayField id="SESSION_ID" header="Scan Id" visible="true" searchable="true" type="string">
+	      <DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.imageSession_ID"/>
+	</DisplayField>
+	<DisplayField id="SUBJECT_ID" header="Subject" visible="true" searchable="true" type="string">
+	      <DisplayFieldElement name="Field1" schema-element="xnat:imageSessionData.subject_ID"/>
+	</DisplayField>
+	<DisplayField id="IMG_DATE" header="Scan Date" visible="true" searchable="true" type="date">
+	      <DisplayFieldElement name="Field1" schema-element="xnat:imageSessionData.date"/>
+	</DisplayField>
+	<DisplayField id="IMG_LABEL" header="Scan Label" visible="true" searchable="true" type="string">
+	      <DisplayFieldElement name="Field1" schema-element="xnat:imageSessionData.label"/>
+	</DisplayField>
+	<DisplayField id="IMG_DATA_TYPE" header="XNAT Data Type" visible="true" searchable="false" type="string">
+		<DisplayFieldElement name="Field1" viewName="RAD_RADIOLOGYREADDATA_SESSION_TYPE" viewColumn="sessionType"/>
+	</DisplayField>
+	<DisplayField id="IMG_LABEL_LINK" header="Scan Label" visible="true" searchable="true" data-type="string">
+		<DisplayFieldElement name="Field1" schema-element="xnat:imageSessionData.label"/>
+		<HTML-Link>
+			<SecureLink elementName="xnat:imageSessionData">
+				<securityMappingValue displayFieldId="PROJECTS" schemaElementMap="xnat:imageSessionData/sharing/share/project"/>
+			</SecureLink>
+			<Property name="HREF" value="none"/>
+			<Property name="ONCLICK" value="return rpt('@Field1','@Field2','xnat:imageSessionData.ID');">
+				<InsertValue id="Field1" field="SESSION_ID"/>
+				<InsertValue id="Field2" field="IMG_DATA_TYPE"/>
+			</Property>
+		</HTML-Link>
+		<description>Link to associated image session</description>
+	</DisplayField>
+	<DisplayField id="DATE" header="Date" visible="true" searchable="true" type="date">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.date"/>
+	</DisplayField>
+	<DisplayField header="Projects" id="PROJECTS" data-type="string">
+		<DisplayFieldElement name="Field1" viewName="RAD_RADIOLOGYREADDATA_PROJECTS" viewColumn="PROJECTS"/>
+	</DisplayField>
+	<DisplayField header="Label" id="LABEL" data-type="string">
+	<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.ID"/>
+	<DisplayFieldElement name="Field2" schema-element="rad:radiologyReadData.label"/>
+	<Content type="sql">COALESCE(@Field2, @Field1)</Content>
+		<HTML-Link>
+			<SecureLink elementName="rad:radiologyReadData">
+				<securityMappingValue displayFieldId="PROJECTS" schemaElementMap="rad:radiologyReadData/sharing/share/project"/>
+				<securityMappingValue displayFieldId="PROJECT" schemaElementMap="rad:radiologyReadData/project"/>
+			</SecureLink>
+			<Property name="HREF" value="@WEBAPPapp/action/DisplayItemAction/search_value/@Field1/search_element/rad:radiologyReadData/search_field/rad:radiologyReadData.ID">
+				<InsertValue id="Field1" field="EXPT_ID"/>
+			</Property>
+			<Property name="ONCLICK" value="return rpt('@Field1','rad:radiologyReadData','rad:radiologyReadData.ID');">
+				<InsertValue id="Field1" field="EXPT_ID"/>
+			</Property>
+			<Property name="TITLE" value="Inserted: @Field1 (@Field2)">
+				<InsertValue id="Field1" field="INSERT_DATE"/>
+				<InsertValue id="Field2" field="INSERT_USER"/>
+			</Property>
+		</HTML-Link>
+	</DisplayField>
+	<DisplayField id="PROJECT" header="Project" visible="true" searchable="true" data-type="string">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.project"/>
+	</DisplayField>
+	<DisplayField id="RAD_RADIOLOGYREADDATA_PROJECT_IDENTIFIER" header="RAD_RADIOLOGYREADDATA ID" visible="true" searchable="false" data-type="string" xsi:type="SubQueryField">
+		<Content type="sql">rad_radiologyreaddata_project_id</Content>
+		<HTML-Link>
+			<SecureLink elementName="rad:radiologyReadData">
+				<securityMappingValue displayFieldId="PROJECTS" schemaElementMap="rad:radiologyReadData/sharing/share/project"/>
+				<securityMappingValue displayFieldId="PROJECT" schemaElementMap="rad:radiologyReadData/project"/>
+			</SecureLink>
+			<Property name="HREF" value="@WEBAPPapp/action/DisplayItemAction/search_value/@Field1/search_element/rad:radiologyReadData/search_field/rad:radiologyReadData.ID/project/@Field2">
+				<InsertValue id="Field1" field="EXPT_ID"/>
+				<InsertValue id="Field2" field="@WHERE"/>
+			</Property>
+		</HTML-Link>
+		<SubQuery>SELECT DISTINCT COALESCE(label,sharing_share_xnat_experimentda_id) AS rad_radiologyreaddata_project_id,sharing_share_xnat_experimentda_id FROM (	SELECT sharing_share_xnat_experimentda_id,label FROM xnat_experimentdata_share WHERE project='@WHERE'	UNION 	SELECT id,label FROM xnat_experimentData WHERE project='@WHERE' )SEARCH</SubQuery>
+		<MappingColumns>
+			<MappingColumn schemaField="rad:radiologyReadData.ID" queryField="sharing_share_xnat_experimentda_id"/>
+		</MappingColumns>
+	</DisplayField>
+	<DisplayField id="INSERT_DATE" header="Inserted" visible="true" searchable="true" data-type="date">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.meta.insert_date"/>
+	</DisplayField>
+	<DisplayField id="INSERT_USER" header="Creator" visible="true" searchable="true" data-type="string">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.meta.insert_user.login"/>
+	</DisplayField>
+	<DisplayField id="RAD_RADIOLOGYREADDATA_FIELD_MAP" header="Field" visible="true" searchable="false" data-type="string" xsi:type="SubQueryField">
+		<Content type="sql">field</Content>
+		<SubQuery>SELECT DISTINCT ON ( e.ID) e.ID AS expt_id,field FROM xnat_experimentData_field ef JOIN (SELECT ID,extension,element_name FROM xnat_experimentData e JOIN xdat_meta_element xme ON e.extension=xme.xdat_meta_element_id WHERE xme.element_name='rad:radiologyReadData') e on ef.fields_field_xnat_experimentdat_id=e.id WHERE name='@WHERE'</SubQuery>
+		<MappingColumns>
+			<MappingColumn schemaField="rad:radiologyReadData.ID" queryField="expt_id"/>
+		</MappingColumns>
+	</DisplayField>
+   <DisplayField id="PI" header="PI" visible="true" searchable="true" data-type="string">
+      <DisplayFieldElement name="Field1" viewName="rad_pi_info" viewColumn="firstname" />
+      <DisplayFieldElement name="Field2" viewName="rad_pi_info" viewColumn="lastname" />
+      <Content type="sql">@Field1 || ' ' || @Field2</Content>
+   <description>Primary Investigator</description>
+   </DisplayField>
+	<DisplayField id="MODALITY" header="modality" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/modality"/>
+	</DisplayField>
+	<DisplayField id="READER" header="reader" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/reader"/>
+	</DisplayField>
+	<DisplayField id="TECHNIQUE" header="technique" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/technique"/>
+	</DisplayField>
+	<DisplayField id="FINDING" header="finding" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/finding"/>
+	</DisplayField>
+	<DisplayField id="FINDING_NORMAL_STATUS" header="normal_status" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/finding/normal_status"/>
+		<description>Normal Status (0/1)</description>
+	</DisplayField>
+	<DisplayField id="FINDING_NORMAL_STATUS_STR" header="normal_status" visible="true" searchable="true" type="string">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/finding/normal_status"/>
+		<Content type="sql">case when @Field1 = 1 then 'true' when @Field1 = 0 then 'false' else '' end</Content>
+		<description>Normal Status (false/true)</description>
+	</DisplayField>
+	<DisplayField id="DIAGNOSIS" header="diagnosis" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/diagnosis"/>
+	</DisplayField>
+	<DisplayField id="COMPARISON" header="comparison" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/comparison"/>
+	</DisplayField>
+	<DisplayField id="HISTORY" header="history" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/history"/>
+	</DisplayField>
+	<DisplayField id="EXAM" header="exam" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/exam"/>
+	</DisplayField>
+	<DisplayField id="HIPPOCAMPAL_ATROPHY" header="hippocampal_atrophy" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/hippocampal_atrophy"/>
+	</DisplayField>
+	<DisplayField id="LEUKOARAIOSIS" header="leukoaraiosis" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/leukoaraiosis"/>
+	</DisplayField>
+	<DisplayField id="CORTICAL_ATROPHY" header="cortical_atrophy" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/cortical_atrophy"/>
+	</DisplayField>
+	<DisplayField id="LARGE_INFARCTS" header="large_infarcts" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/large_infarcts"/>
+	</DisplayField>
+	<DisplayField id="SMALL_INFARCTS" header="small_infarcts" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/small_infarcts"/>
+	</DisplayField>
+	<DisplayField id="MICROBLEEDS" header="microbleeds" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/microbleeds"/>
+	</DisplayField>
+	<DisplayField id="SITE_MICROBLEEDS" header="site_microbleeds" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/site_microbleeds"/>
+	</DisplayField>
+	<DisplayField id="LACUNES" header="lacunes" visible="false" searchable="false">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/lacunes"/>
+	</DisplayField>
+	<DisplayField id="OTHER_SIGNIFICANT_FINDINGS" header="other_significant_findings" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/other_significant_findings"/>
+	</DisplayField>
+	<DisplayField id="AGING_CHANGES" header="aging_changes" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/aging_changes"/>
+	</DisplayField>
+	<DisplayField id="FOLLOWUP_RECOMMENDED" header="followup_recommended" visible="true" searchable="true">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/followup_recommended"/>
+		<description>Follow Up Recommended (0/1)</description>
+	</DisplayField>
+	<DisplayField id="FOLLOWUP_RECOMMENDED_STR" header="followup_recommended" visible="true" searchable="true" type="string">
+		<DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData/followup_recommended"/>
+		<Content type="sql">case when @Field1 = 1 then 'yes' when @Field1 = 0 then 'no' else '' end</Content>
+		<description>Follow Up Recommended (false/true)</description>
+	</DisplayField>
+	<DisplayField id="DELAY_IN_DAYS" header="Delay" visible="true" searchable="true" type="integer">
+         <DisplayFieldElement name="Field1" schema-element="rad:radiologyReadData.date"/>
+         <DisplayFieldElement name="Field2" schema-element="xnat:imageSessionData.meta.insert_date"/>
+         <Content type="sql">to_date(to_char(@Field1,'YYYY-MM-DD'),'YYYY-MM-DD') - to_date(to_char(@Field2,'YYYY-MM-DD'),'YYYY-MM-DD')</Content>
+   </DisplayField>
+   <DisplayField id="IMG_INSERT_DATE" header="Session Archive Date" visible="true" searchable="true" type="date">
+      <DisplayFieldElement name="Field1" schema-element="xnat:imageSessionData.meta.insert_date"/>
+   </DisplayField>
+	<DisplayVersion versionName="listing" default-order-by="DATE" default-sort-order="DESC" brief-description="RadiologyRead" dark-color="9999CC" light-color="CCCCFF">
+		<DisplayFieldRef id="PROJECT"/>
+      <DisplayFieldRef id="SUBJECT_LABEL" element_name="xnat:subjectData"/>
+		<DisplayFieldRef id="LABEL"/>
+		<DisplayFieldRef id="DATE"/>
+		<DisplayFieldRef id="IMG_LABEL"/>
+		<DisplayFieldRef id="IMG_DATE"/>
+		<DisplayFieldRef id="MODALITY"/>
+		<DisplayFieldRef id="READER"/>
+		<DisplayFieldRef id="TECHNIQUE"/>
+		<DisplayFieldRef id="FINDING"/>
+		<DisplayFieldRef id="FINDING_NORMAL_STATUS"/>
+		<DisplayFieldRef id="DIAGNOSIS"/>
+		<DisplayFieldRef id="COMPARISON"/>
+		<DisplayFieldRef id="HISTORY"/>
+		<DisplayFieldRef id="EXAM"/>
+		<DisplayFieldRef id="HIPPOCAMPAL_ATROPHY"/>
+		<DisplayFieldRef id="LEUKOARAIOSIS"/>
+		<DisplayFieldRef id="CORTICAL_ATROPHY"/>
+		<DisplayFieldRef id="LARGE_INFARCTS"/>
+		<DisplayFieldRef id="SMALL_INFARCTS"/>
+		<DisplayFieldRef id="MICROBLEEDS"/>
+		<DisplayFieldRef id="SITE_MICROBLEEDS"/>
+		<DisplayFieldRef id="OTHER_SIGNIFICANT_FINDINGS"/>
+		<DisplayFieldRef id="AGING_CHANGES"/>
+		<DisplayFieldRef id="FOLLOWUP_RECOMMENDED"/>
+	</DisplayVersion>
+	<DisplayVersion versionName="listing_csv" default-order-by="DATE" default-sort-order="DESC" brief-description="RadiologyRead" dark-color="9999CC" light-color="CCCCFF">
+		<DisplayFieldRef id="PROJECT"/>
+      <DisplayFieldRef id="SUBJECT_LABEL" element_name="xnat:subjectData"/>
+      <DisplayFieldRef id="LABEL"/>
+		<DisplayFieldRef id="DATE"/>
+		<DisplayFieldRef id="IMG_LABEL"/>
+		<DisplayFieldRef id="IMG_DATE"/>
+		<DisplayFieldRef id="MODALITY"/>
+		<DisplayFieldRef id="READER"/>
+		<DisplayFieldRef id="TECHNIQUE"/>
+		<DisplayFieldRef id="FINDING"/>
+		<DisplayFieldRef id="FINDING_NORMAL_STATUS"/>
+		<DisplayFieldRef id="DIAGNOSIS"/>
+		<DisplayFieldRef id="COMPARISON"/>
+		<DisplayFieldRef id="HISTORY"/>
+		<DisplayFieldRef id="EXAM"/>
+		<DisplayFieldRef id="HIPPOCAMPAL_ATROPHY"/>
+		<DisplayFieldRef id="LEUKOARAIOSIS"/>
+		<DisplayFieldRef id="CORTICAL_ATROPHY"/>
+		<DisplayFieldRef id="LARGE_INFARCTS"/>
+		<DisplayFieldRef id="SMALL_INFARCTS"/>
+		<DisplayFieldRef id="MICROBLEEDS"/>
+		<DisplayFieldRef id="SITE_MICROBLEEDS"/>
+		<DisplayFieldRef id="OTHER_SIGNIFICANT_FINDINGS"/>
+		<DisplayFieldRef id="AGING_CHANGES"/>
+		<DisplayFieldRef id="FOLLOWUP_RECOMMENDED"/>
+	</DisplayVersion>
+	<DisplayVersion versionName="full" default-order-by="DATE" default-sort-order="DESC" brief-description="RadiologyRead" dark-color="9999CC" light-color="CCCCFF">
+		<DisplayFieldRef id="PROJECT"/>
+      <DisplayFieldRef id="SUBJECT_LABEL" element_name="xnat:subjectData"/>
+      <DisplayFieldRef id="EXPT_ID"/>
+		<DisplayFieldRef id="DATE"/>
+		<DisplayFieldRef id="IMG_LABEL"/>
+	   <DisplayFieldRef id="IMG_DATE"/>
+		<DisplayFieldRef id="MODALITY"/>
+		<DisplayFieldRef id="READER"/>
+		<DisplayFieldRef id="TECHNIQUE"/>
+		<DisplayFieldRef id="FINDING"/>
+		<DisplayFieldRef id="FINDING_NORMAL_STATUS"/>
+		<DisplayFieldRef id="DIAGNOSIS"/>
+		<DisplayFieldRef id="COMPARISON"/>
+		<DisplayFieldRef id="HISTORY"/>
+		<DisplayFieldRef id="EXAM"/>
+		<DisplayFieldRef id="HIPPOCAMPAL_ATROPHY"/>
+		<DisplayFieldRef id="LEUKOARAIOSIS"/>
+		<DisplayFieldRef id="CORTICAL_ATROPHY"/>
+		<DisplayFieldRef id="LARGE_INFARCTS"/>
+		<DisplayFieldRef id="SMALL_INFARCTS"/>
+		<DisplayFieldRef id="MICROBLEEDS"/>
+		<DisplayFieldRef id="SITE_MICROBLEEDS"/>
+		<DisplayFieldRef id="OTHER_SIGNIFICANT_FINDINGS"/>
+		<DisplayFieldRef id="AGING_CHANGES"/>
+		<DisplayFieldRef id="FOLLOWUP_RECOMMENDED"/>
+	</DisplayVersion>
+	<DisplayVersion versionName="detailed" default-order-by="DATE" default-sort-order="DESC" brief-description="RadiologyRead" dark-color="9999CC" light-color="CCCCFF">
+		<DisplayFieldRef id="PROJECT"/>
+      <DisplayFieldRef id="SUBJECT_LABEL" element_name="xnat:subjectData"/>
+      <DisplayFieldRef id="EXPT_ID"/>
+		<DisplayFieldRef id="DATE"/>
+		<DisplayFieldRef id="IMG_LABEL"/>
+		<DisplayFieldRef id="IMG_DATE"/>
+		<DisplayFieldRef id="MODALITY"/>
+		<DisplayFieldRef id="READER"/>
+		<DisplayFieldRef id="TECHNIQUE"/>
+		<DisplayFieldRef id="FINDING"/>
+		<DisplayFieldRef id="FINDING_NORMAL_STATUS"/>
+		<DisplayFieldRef id="DIAGNOSIS"/>
+		<DisplayFieldRef id="COMPARISON"/>
+		<DisplayFieldRef id="HISTORY"/>
+		<DisplayFieldRef id="EXAM"/>
+		<DisplayFieldRef id="HIPPOCAMPAL_ATROPHY"/>
+		<DisplayFieldRef id="LEUKOARAIOSIS"/>
+		<DisplayFieldRef id="CORTICAL_ATROPHY"/>
+		<DisplayFieldRef id="LARGE_INFARCTS"/>
+		<DisplayFieldRef id="SMALL_INFARCTS"/>
+		<DisplayFieldRef id="MICROBLEEDS"/>
+		<DisplayFieldRef id="SITE_MICROBLEEDS"/>
+		<DisplayFieldRef id="OTHER_SIGNIFICANT_FINDINGS"/>
+		<DisplayFieldRef id="AGING_CHANGES"/>
+		<DisplayFieldRef id="FOLLOWUP_RECOMMENDED"/>
+	</DisplayVersion>
+	<DisplayVersion versionName="project_bundle" default-order-by="DATE" default-sort-order="DESC" brief-description="RadiologyRead" dark-color="9999CC" light-color="CCCCFF">
+		<DisplayFieldRef id="RAD_RADIOLOGYREADDATA_PROJECT_IDENTIFIER"/>
+		<DisplayFieldRef id="SUBJECT_LABEL" element_name="xnat:subjectData"/>
+		<DisplayFieldRef id="DATE"/>
+		<DisplayFieldRef id="IMG_LABEL"/>
+		<DisplayFieldRef id="IMG_DATE"/>
+		<DisplayFieldRef id="MODALITY"/>
+		<DisplayFieldRef id="READER"/>
+		<DisplayFieldRef id="TECHNIQUE"/>
+		<DisplayFieldRef id="FINDING"/>
+		<DisplayFieldRef id="FINDING_NORMAL_STATUS"/>
+		<DisplayFieldRef id="DIAGNOSIS"/>
+		<DisplayFieldRef id="COMPARISON"/>
+		<DisplayFieldRef id="HISTORY"/>
+		<DisplayFieldRef id="EXAM"/>
+		<DisplayFieldRef id="HIPPOCAMPAL_ATROPHY"/>
+		<DisplayFieldRef id="LEUKOARAIOSIS"/>
+		<DisplayFieldRef id="CORTICAL_ATROPHY"/>
+		<DisplayFieldRef id="LARGE_INFARCTS"/>
+		<DisplayFieldRef id="SMALL_INFARCTS"/>
+		<DisplayFieldRef id="MICROBLEEDS"/>
+		<DisplayFieldRef id="SITE_MICROBLEEDS"/>
+		<DisplayFieldRef id="OTHER_SIGNIFICANT_FINDINGS"/>
+		<DisplayFieldRef id="AGING_CHANGES"/>
+		<DisplayFieldRef id="FOLLOWUP_RECOMMENDED"/>
+	</DisplayVersion>
+	<ViewLink alias="RAD_RADIOLOGYREADDATA_SESSION_TYPE">
+		<Mapping TableName="RAD_RADIOLOGYREADDATA_SESSION_TYPE">
+			<MappingColumn rootElement="rad:radiologyReadData" fieldElement="rad:radiologyReadData.ID" mapsTo="id"/>
+		</Mapping>
+	</ViewLink>
+	<ViewLink alias="RAD_RADIOLOGYREADDATA_PROJECTS">
+		<Mapping TableName="RAD_RADIOLOGYREADDATA_PROJECTS">
+			<MappingColumn rootElement="rad:radiologyReadData" fieldElement="rad:radiologyReadData.ID" mapsTo="id"/>
+		</Mapping>
+	</ViewLink>
+   <ViewLink alias="rad_pi_info">
+      <Mapping TableName="rad_pi_info">
+         <MappingColumn rootElement="rad:radiologyReadData" fieldElement="rad:radiologyReadData.ID" mapsTo="id"/>
+      </Mapping>
+   </ViewLink>
+	<SQLView name="RAD_RADIOLOGYREADDATA_SESSION_TYPE" sql="select rad.id,xme.element_name as sessionType from 
+		rad_radiologyreaddata rad
+		left join xnat_imageassessordata imga on rad.id = imga.id
+		left join xnat_imagesessiondata img on imga.imagesession_id = img.id
+		left join xnat_experimentdata exp on img.id = exp.id
+		LEFT JOIN xdat_meta_element xme ON exp.extension = xme.xdat_meta_element_id"
+    />
+   <SQLView name="rad_pi_info" sql="select distinct rad.id,inv.firstname,inv.lastname from rad_radiologyreaddata rad join xnat_experimentdata exp on exp.id = rad.id join xnat_projectdata proj on proj.id = exp.project join xnat_investigatordata inv on inv.xnat_investigatordata_id = proj.pi_xnat_investigatordata_id" />
+	<SQLView name="RAD_RADIOLOGYREADDATA_PROJECTS" sql="SELECT id, '&lt;' || expt.project || '&gt;' || xs_a_concat(',&lt;' || shared.project || '&gt;') AS projects FROM xnat_experimentData expt LEFT JOIN xnat_experimentData_share shared ON expt.id=shared.sharing_share_xnat_experimentda_id LEFT JOIN xdat_meta_element xme ON expt.extension = xme.xdat_meta_element_id WHERE element_name='rad:radiologyReadData' GROUP BY expt.id,expt.project"/>
+</Displays>

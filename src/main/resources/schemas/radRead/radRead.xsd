@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema targetNamespace="http://nrg.wustl.edu/rad" xmlns:xdat="http://nrg.wustl.edu/xdat" xmlns:rad="http://nrg.wustl.edu/rad" xmlns:xnat="http://nrg.wustl.edu/xnat" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:import namespace="http://nrg.wustl.edu/xnat" schemaLocation="../xnat/xnat.xsd"/>
+	<xs:element name="RadiologyRead" type="rad:radiologyReadData"/>
+	<xs:complexType name="radiologyReadData">
+		<xs:complexContent>
+			<xs:extension base="xnat:imageAssessorData">
+				<xs:sequence>
+					<xs:element name="modality" minOccurs="0">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="20"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="reader" minOccurs="0">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="10000"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="technique" minOccurs="0">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="10000"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="finding" minOccurs="0">
+						<xs:annotation>
+							<xs:appinfo>
+								<xdat:field size="100000"/>
+							</xs:appinfo>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:simpleContent>
+								<xs:extension base="xs:string">
+									<xs:attribute name="normal_status" type="xs:boolean"/>
+								</xs:extension>
+							</xs:simpleContent>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="diagnosis" minOccurs="0">
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="10000"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="hippocampal_atrophy" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Hippocampal Atrophy, allowed responses: none,mild,moderate,severe
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="50"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="cortical_atrophy" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Cortical Atrophy, allowed responses: none,mild,moderate,severe
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="50"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="leukoaraiosis" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Leukoaraiosis, allowed responses: none,mild,moderate,severe
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="50"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="large_infarcts" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Large Infarcts (greater than or equal to 1cm), allowed responses: 0,1,2,3 (3 signifies 3 or more) 
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:integer">
+								<xs:maxInclusive value="100"/>
+								<xs:minInclusive value="0"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="small_infarcts" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Small Infarcts (less than 1cm), allowed responses: 0,1,2,3 (signifies 3 or more) 
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:integer">
+								<xs:maxInclusive value="100"/>
+								<xs:minInclusive value="0"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="microbleeds" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Number of Microbleeds, allowed responses: 0, 1 (signifies 1-4), 5 (signifies 5-10), 11 (signifies 11 or more)
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:integer">
+								<xs:maxInclusive value="100"/>
+								<xs:minInclusive value="0"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="site_microbleeds" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Site of Microbleeds, allowed responses: subcortical, deep, mixed, cannot assess
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="50"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="lacunes" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Lacunes, allowed responses: none, one, several
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="50"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="other_significant_findings" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Other Significant Findings, allowed responses: yes, no
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:boolean">
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="aging_changes" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>
+								Aging Changes, allowed responses: normal, none, mild, moderate, severe
+							</xs:documentation>
+						</xs:annotation>
+						<xs:simpleType>
+							<xs:restriction base="xs:string">
+								<xs:maxLength value="50"/>
+							</xs:restriction>
+						</xs:simpleType>
+					</xs:element>
+					<xs:element name="comparison" type="xs:string" minOccurs="0"/>
+					<xs:element name="history" type="xs:string" minOccurs="0"/>
+					<xs:element name="exam" type="xs:string" minOccurs="0"/>
+					<xs:element name="followup_recommended" type="xs:boolean" minOccurs="0"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>
