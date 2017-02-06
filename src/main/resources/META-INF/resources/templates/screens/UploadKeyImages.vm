@@ -1,0 +1,112 @@
+<script type="text/javascript">
+	   
+function disableForm(theform) {
+  
+  if (document.all || document.getElementById) {
+    for (i = 0; i < theform.length; i++) {
+      var tempobj = theform.elements[i];
+      if (tempobj.type.toLowerCase() == "submit" || tempobj.type.toLowerCase() == "reset" || tempobj.type.toLowerCase() == "button")
+        tempobj.disabled = true;
+    }
+    return true;
+  }
+  else {
+    return true;
+  }
+}
+   
+function enableForm() {
+  var theform;
+	  if (document.getElementById)
+	  {
+			    theform= document.getElementById('uploadFORM');
+	  }
+	  else if (document.all)
+	  {
+			    theform= document.all['uploadFORM'];
+			  }
+
+	  if (document.all || document.getElementById) {
+    for (i = 0; i < theform.length; i++) {
+      var tempobj = theform.elements[i];
+      if (tempobj.type.toLowerCase() == "submit" || tempobj.type.toLowerCase() == "reset" || tempobj.type.toLowerCase() == "button")
+         tempobj.disabled = false;
+    }
+    return true;
+  }else {
+		    return true;
+  }
+}
+function prog(theform)
+{
+  if(document.getElementById("image_archive").value!="")
+  {
+   disableForm(theform);
+  
+   return true;
+  }else{
+    return false;
+  }
+}
+</script>
+<form ID="uploadFORM" enctype="multipart/form-data" method="POST" action="$link.setAction("UploadKeyImages")" onSubmit="return prog(this);">
+<INPUT TYPE="hidden" name="popup" value="$!popup"/>
+<INPUT TYPE="hidden" name="ID" value="$uploadID"/>
+<INPUT TYPE="hidden" name="threshhold" value="151516279"/>
+#xdatPassItemFormFields($search_element $search_field $search_value $project)
+<TABLE>
+	<TR>
+		<TD colspan="3" align="left"><font face="$ui.sansSerifFonts" size="4" style="line-height:18px;"><b>Upload Key Image</b></font></TD>
+	</TR>
+	<TR>
+		<TD colspan="3" align="right">&nbsp;</TD>
+	</TR>
+	<TR>
+	<TD><B>Label</B></TD>
+		<TD colspan="2" align="left"><input type="text" name="label"/></TD>
+	</TR>
+	<TR>
+		<TD colspan="3" align="right">&nbsp;</TD>
+	</TR>
+	<TR>
+		<TH align="left">File</TH><TD colspan="2"><input id="image_archive" type="file" name="image_archive" size="75"/></TD>
+	</TR>
+	<TR>
+		<TD colspan="3" align="right">&nbsp;</TD>
+	</TR>
+	<TR>
+				<TD colspan="2" align="right"><input type="button" value="Back to Report" ONCLICK="location.href='$link.setAction("DisplayItemAction").addPathInfo("search_element","$om.getXSIType()").addPathInfo("search_field","${om.getXSIType()}.ID").addPathInfo("search_value","$!om.getId()").addPathInfo("popup","$!popup")';"/></TD>
+						<TD colspan="1" align="right"><input type="submit" name="eventSubmit_doPerform" value="Upload"/></TD>
+	</TR>
+</TABLE>
+</form>
+<br><br>
+#set($existing = $om.getOut_file())
+					#set($mr=$om.getImageSessionData())
+#if ($existing.size() > 0)
+<TABLE>
+ <TR>
+		<TD colspan="3" align="left"><font face="$ui.sansSerifFonts" size="4" style="line-height:18px;"><b>Existing Key Images</b></font></TD>
+ </TR>
+ #foreach($existingF in $existing)
+  #foreach($file in $existingF.getCorrespondingFiles($mr.getArchivePath()))
+  <TR>
+   <TD>$existingF.getLabel()</TD>
+   <TD><IMG src="/data/archive/projects/$mr.getProject()/subjects/$mr.getSubjectId()/experiments/$mr.getId()/assessors/$!om.getId()/resources/$!existingF.getProperty('xnat_abstractResource_id')/files/$!file.getName()"/></TD>
+   <TD>
+<form name="form1" target="iframe" method="post" action="$link.setAction("DeleteAction").setPage("RefreshParent.vm")">
+				#xdatPassItemFormFields("$existingF.getXSIType()" "${existingF.getXSIType()}.xnat_abstractResource_id" "$!existingF.getXnatAbstractresourceId()" $project)
+<input type="submit" name="eventSubmit_doPerform" value="Remove"/>
+			</form></TD>
+  </TR>
+  #end
+ #end
+</TABLE>
+#end
+<script language="javascript">
+function proceed(){
+  location.href="$link.setAction("XDATActionRouter").addPathInfo("xdataction","UploadKeyImages").addPathInfo("search_element","$om.getXSIType()").addPathInfo("search_field","${om.getXSIType()}.ID").addPathInfo("search_value","$!om.getId()").addPathInfo("popup","$!popup")";
+}
+</script>
+<IFRAME id="iframe" name="iframe" src="" width="0" height="0" frameborder="0">
+</IFRAME>
