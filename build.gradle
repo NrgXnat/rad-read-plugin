@@ -12,6 +12,7 @@ def pluginVersion = '1.0.0'
 group 'org.nrg.xnat.radread'
 version pluginVersion
 
+def vXnatDev = '1.7.3-SNAPSHOT'
 def vXnat = '1.7.2'
 def vJunit = '4.12'
 def vSpring = '4.2.9.RELEASE'
@@ -44,7 +45,9 @@ buildscript {
         }
     }
     dependencies {
-        classpath "org.nrg.xnat.build:xnat-data-builder:1.7.1"
+        classpath ("org.nrg.xnat.build:xnat-data-builder:1.7.2"){
+			exclude group:'torque'
+		}
     }
 }
 
@@ -116,17 +119,17 @@ sourceSets {
 }
 
 dependencies {
-    compile("org.nrg.xnat:web:${vXnat}") {
+    compile("org.nrg.xnat:web:${vXnatDev}") {
         exclude group: '*'
     }
-    compile("org.nrg.xnat:xnat-data-models:${vXnat}") {
+    compile("org.nrg.xnat:xnat-data-models:${vXnatDev}") {
         exclude group: '*'
     }
-    compile("org.nrg.xdat:core:${vXnat}") {
+    compile("org.nrg.xdat:core:${vXnatDev}") {
         exclude group: '*'
     }
-    compile "org.nrg:prefs:${vXnat}"
-    compile "org.nrg:framework:${vXnat}"
+    compile "org.nrg:prefs:${vXnatDev}"
+    compile "org.nrg:framework:${vXnatDev}"
 
     compile "org.reflections:reflections:0.9.10"
     compile "javax.servlet:javax.servlet-api:3.1.0"
