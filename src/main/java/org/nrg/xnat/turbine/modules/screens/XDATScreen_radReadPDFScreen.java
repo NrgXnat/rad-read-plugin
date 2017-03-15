@@ -103,7 +103,6 @@ public class XDATScreen_radReadPDFScreen extends XDATScreen_pdf {
 			table1.addCell(makeCell("Comparison:", new Font(Font.TIMES_ROMAN,11,Font.BOLD)));table1.addCell(makeCell(rad_read.getComparison(), new Font(Font.TIMES_ROMAN,11,Font.NORMAL)));		    
 			table1.addCell(makeCell("Finding:", new Font(Font.TIMES_ROMAN,11,Font.BOLD)));table1.addCell(makeCell(rad_read.getFinding(), new Font(Font.TIMES_ROMAN,11,Font.NORMAL)));
 			table1.addCell(makeCell("Diagnosis/Impression:", new Font(Font.TIMES_ROMAN,11,Font.BOLD)));table1.addCell(makeCell(rad_read.getDiagnosis(), new Font(Font.TIMES_ROMAN,11,Font.NORMAL)));
-			table1.addCell(makeCell("Status:", new Font(Font.TIMES_ROMAN,11,Font.BOLD)));table1.addCell(makeCell(rad_read.getStatusText(), new Font(Font.TIMES_ROMAN,11,Font.NORMAL)));
 			table1.addCell(makeCell("Recommend Further Evaluation:", new Font(Font.TIMES_ROMAN,11,Font.BOLD)));table1.addCell(makeCell(rad_read.getFollowupRecommended().toString(), new Font(Font.TIMES_ROMAN,11,Font.NORMAL)));
 			table1.setSpacingAfter(9f);
 			table1.setHorizontalAlignment(Element.ALIGN_LEFT);

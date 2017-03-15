@@ -59,7 +59,7 @@ public class UploadKeyImages extends SecureAction {
                                 
                 //BUILD TEMPORARY PATH
 
-                XDATUser user = TurbineUtils.getUser(data);
+                UserI user = TurbineUtils.getUser(data);
                 
                 System.out.println("Uploading file.");
                 //upload file
