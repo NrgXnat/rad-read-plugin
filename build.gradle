@@ -7,9 +7,11 @@
  * Released under the Simplified BSD.
  */
 
-def pluginVersion = '1.0.0'
+def groupName = 'org.nrg.xnat.plugin'
+def artifactName = 'rad-read'
+def pluginVersion = '1.0.0-SNAPSHOT'
 
-group 'org.nrg.xnat.radread'
+group groupName
 version pluginVersion
 
 def vXnatDev = '1.7.3-SNAPSHOT'
@@ -45,9 +47,9 @@ buildscript {
         }
     }
     dependencies {
-        classpath ("org.nrg.xnat.build:xnat-data-builder:1.7.2"){
-			exclude group:'torque'
-		}
+        classpath ("org.nrg.xnat.build:xnat-data-builder:1.7.2") {
+	    exclude group:'torque'
+	}
     }
 }
 
@@ -178,3 +180,34 @@ dependencies {
     testCompile "junit:junit:${vJunit}"
     testCompile "org.springframework:spring-test:${vSpring}"
 }
+
+publishing.publications {
+    mavenJava(MavenPublication) {
+        groupId groupName
+        artifactId artifactName
+        version pluginVersion
+
+        from components.java
+    }
+}
+
+publishing.repositories {
+    maven {
+        credentials {
+            // These properties must be set in the ~/.gradle/gradle.properties file or passed on the Gradle command
+            // line in the form -PrepoUsername=foo -PrepoPassword=bar.
+            username propertyWithDefault('repoUsername', 'username')
+            password propertyWithDefault('repoPassword', 'password')
+        }
+        if (project.version.endsWith('-SNAPSHOT')) {
+            url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
+        } else {
+            url "https://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
+        }
+    }
+}
+
+def propertyWithDefault(def String property, def Object value) {
+    hasProperty(property) ? getProperty(property) : value
+}
+
