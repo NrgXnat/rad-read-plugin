@@ -9,7 +9,7 @@
 
 def groupName = 'org.nrg.xnat.plugin'
 def artifactName = 'rad-read'
-def pluginVersion = '1.0.0-SNAPSHOT'
+def pluginVersion = '1.0.0'
 
 group groupName
 version pluginVersion
