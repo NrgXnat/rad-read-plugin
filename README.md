@@ -16,5 +16,22 @@ Deploying your XNAT plugin just requires copying it to the **plugins** folder fo
 
 You can also set up a share for your Vagrant configuration that actually creates the VM's **plugins** folder as a share with your host machine. This allows you to deploy the plugin by copying it into the shared local folder, where it will then appear on the VM in the linked shared folder.
 
-Once you've copied the plugin jar into your XNAT's **plugins** folder, you need to restart the Tomcat server. Your new plugin will be available as soon as the restart and initialization process is completed.
+Once you've copied the plugin jar into your XNAT's **plugins** folder, you need to restart the Tomcat server. Your new plugin will be available and the data type will be enabled in your XNAT as soon as the restart and initialization process is completed.
 
+# Enabling in Session Report Pages #
+
+The easiest way for users to add a new Rad Read assessor to an image session in your XNAT is if you give them a link in the Actions menu of that image session report page. To add this action, do the following for **each image session data type** you want to add this functionality to: 
+
+1. In the top navigation of your XNAT, go to `Administer > Data Types`.
+1. Click on the image session xsiType link for the data type you want to modify; for example, **xnat:mrSessionData**. 
+1. Click "Edit" in the summary dialog that opens for that data type. 
+
+In the "Available Report Actions" table in the edit data type dialog, insert this information to configure the Actions Menu link:
+1. Name: **XDATScreen_edit_rad_radiologyReadData**
+1. Display Name: **Add Radiology Read**
+1. Popup: **never**
+1. Secure Access: **edit**
+
+(Other fields can be left blank)
+
+Submit these edits to the image session data type edit dialog, and navigate to an image session page to verify that the link shows up. Note that with a secure access setting of "Edit", any user with edit permissions in. your project will be able to add a Radiology Read. With secure access settings of "Delete", only users with delete permissions (aka Project Owners) will be able to add new instances of this data type. 
