@@ -117,7 +117,6 @@ sourceSets {
 }
 
 configurations {
-    all*.exclude group: 'jamon'
 }
 
 dependencyManagement.imports {
@@ -125,61 +124,20 @@ dependencyManagement.imports {
 }
 
 dependencies{
-    compile("org.nrg.xnat:web") {
-        exclude group: '*'
-    }
-    compile("org.nrg.xnat:xnat-data-models") {
-        exclude group: '*'
-    }
-    compile("org.nrg.xdat:core") {
-        exclude group: '*'
-    }
-    compile "org.nrg:prefs"
+    compile 'org.apache.commons:commons-lang3'
+    compile "org.nrg.xnat:web"
+    compile "org.nrg.xnat:xnat-data-models"
+    compile "org.nrg.xdat:core"
     compile "org.nrg:framework"
-
-    compile "org.reflections:reflections"
-    compile "javax.servlet:javax.servlet-api"
-
-    compile "turbine:turbine"
-    compile "org.apache.velocity:velocity"
-
-    compile "commons-fileupload:commons-fileupload"
-    compile "com.lowagie:itext:4.2.1"
-
-    compile "org.slf4j:slf4j-api"
-    compile "org.slf4j:slf4j-log4j12"
-    compile "org.slf4j:jul-to-slf4j"
-    compile "log4j:log4j"
-
-    compile "org.springframework:spring-aop"
-    compile "org.springframework:spring-beans"
-    compile "org.springframework:spring-context-support"
-    compile "org.springframework:spring-context"
-    compile "org.springframework:spring-core"
-    compile "org.springframework:spring-jdbc"
-    compile "org.springframework:spring-jms"
-    compile "org.springframework:spring-messaging"
-    compile "org.springframework:spring-orm"
-    compile "org.springframework:spring-oxm"
-    compile "org.springframework:spring-tx"
-    compile "org.springframework:spring-web"
-    compile "org.springframework:spring-webmvc"
-
-    compile "io.springfox:springfox-swagger2"
-    compile "io.springfox:springfox-swagger-ui"
-
-    compile "org.springframework.security:spring-security-acl"
-    compile "org.springframework.security:spring-security-aspects"
-    compile "org.springframework.security:spring-security-config"
-    compile "org.springframework.security:spring-security-ldap"
-    compile "org.springframework.security:spring-security-taglibs"
-    compile "org.springframework.ldap:spring-ldap-core"
-
-    compile "ecs:ecs"
-    compile("stratum:stratum") {
-        transitive = false
+    compile(group: 'turbine', name: 'turbine') {
+        exclude group: '*'
     }
-
+    compile "org.apache.velocity:velocity"
+    compile "commons-fileupload:commons-fileupload"
+    compile "com.lowagie:itext"
+    compile "log4j:log4j"
+    runtime 'org.springframework:spring-web'
+    runtime 'io.springfox:springfox-swagger-ui'
     testCompile "junit:junit"
     testCompile "org.springframework:spring-test"
 }
