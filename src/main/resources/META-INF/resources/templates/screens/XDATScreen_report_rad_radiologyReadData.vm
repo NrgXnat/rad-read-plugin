@@ -65,7 +65,7 @@
 			</TABLE></P>
 		</TD>
 		<TD valign="top" align="right">
-			#elementActionsBoxNoEnd($element $search_field $search_value $data.getSession().getAttribute("user") $item)
+			#elementActionsBoxNoEnd($element $search_field $search_value $user $item)
 
 			#addCustomScreens("$element" "actionsBox")
 		</TD>
