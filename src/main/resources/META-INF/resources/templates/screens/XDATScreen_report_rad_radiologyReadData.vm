@@ -1,105 +1,190 @@
 ##Copyright 2005 Harvard University / Howard Hughes Medical Institute (HHMI) All Rights Reserved
+#if ($turbineUtils.GetPassedParameter("popup", $data))
+	#set ($popup = $turbineUtils.GetPassedParameter("popup", $data) )
+	#set ($popup = "false")
+#end
+
 #if($project)
 
 #else
-  #set($project=$om.getProject())
+	#set($project=$om.getProject())
 #end
 #set($mr=$om.getImageSessionData())
-<TABLE width="100%" align="left" valign="top" border=0>
-	<TR>
-		<TD width="450" align="left">
-			<TABLE width="100%">
-				<TR>
-					<TD align="left"><font face="$ui.sansSerifFonts" size="4" style="line-height:20px;"><b>Adult Radiological Assessment</b></font></TD>
-				</TR>								<TR>
-					<TD align="left">$item.getProperty("ID") / $item.getProperty("label")</TD>
-				</TR>
-			</TABLE>
-			
-			<P><TABLE align="left" width="100%">
-				<TR>
-			<TD>
-				<HR>
-				<TABLE align="left">
-			#parse($turbineUtils.getTemplateName("_summary",$om.getXSIType(),$project))
-				</TABLE>
-			</TD>
-		</TR>
-				<TR>
-					<TD>
-						<HR>
-						<TABLE>
-<TR><TH valign="top" align="left" width=200>Reader:</TH><TD>$!om.getProperty("rad:radiologyReadData.reader")</TD></TR>
-<TR><TH valign="top" align="left" width=200>Exam:</TH><TD>$!om.getProperty("rad:radiologyReadData.exam")</TD></TR>
-<TR><TH valign="top" align="left" width=200>History:</TH><TD>$!om.getProperty("rad:radiologyReadData.history")</TD></TR>
-                                                        <TR><TH valign="top" align="left" width=200>Technique:</TH><TD>$!om.getProperty("rad:radiologyReadData.technique")</TD></TR>
-                                                        <TR><TH valign="top" align="left" width=200>Comparison:</TH><TD>$!om.getProperty("rad:radiologyReadData.comparison")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Hippocampal Atrophy:</TH><TD>$!om.getProperty("rad:radiologyReadData.hippocampal_atrophy")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Leukoaraiosis:</TH><TD>$!om.getProperty("rad:radiologyReadData.leukoaraiosis")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Cortical Atrophy:</TH><TD>$!om.getProperty("rad:radiologyReadData.cortical_atrophy")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Large Infarct:</TH><TD>$!om.getProperty("rad:radiologyReadData.large_infarcts")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Small Infarct (<1 cm):</TH><TD>$!om.getProperty("rad:radiologyReadData.small_infarcts")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Microbleeds:</TH><TD>$!om.getProperty("rad:radiologyReadData.microbleeds")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Site of Microbleeds:</TH><TD>$!om.getProperty("rad:radiologyReadData.site_microbleeds")</TD></TR>
-##                          <TR><TH valign="top" align="left" width=200>Lacunes:</TH><TD>$!om.getProperty("rad:radiologyReadData.lacunes")</TD></TR>
-                            <TR><TH valign="top" align="left" width=200>Other Significant Findings:</TH><TD>$!om.getBooleanProperty("rad:radiologyReadData.other_significant_findings")</TD></TR>
-<TR><TH valign="top" align="left" width=200>Additional Findings:</TH><TD>$!om.getProperty("rad:radiologyReadData.finding")</TD></TR>
-<TR><TH valign="top" align="left" width=200>Aging Changes:</TH><TD>$!om.getProperty("rad:radiologyReadData.aging_changes")</TD></TR>
-<TR><TH valign="top" align="left" width=200>Diagnosis/Impression:</TH><TD>$!om.getProperty("rad:radiologyReadData.diagnosis")</TD></TR>
-                                                        #if($item.getProperty("rad:radiologyReadData/finding/normal_status")==1)
-                                                                <TR><TH valign="top" align="left" width=200>Status:</TH><TD>normal</TD></TR>
-                                                        #else
-                                                                <TR><TH valign="top" align="left" width=200>Status:</TH><TD>abnormal</TD></TR>
-                                                        #end
-                                                        <TR><TH valign="top" align="left" width=200>Recommend Further Evaluation:</TH><TD>$!om.getBooleanProperty("rad:radiologyReadData.followup_recommended")</TD></TR>
-						</TABLE>
-					</TD>
-				</TR>
-				<TR>
-					<TD>
-						<HR>
-						<TABLE>
-</TABLE>
-					</TD>
-				</TR>
-			</TABLE></P>
-		</TD>
-		<TD valign="top" align="right">
-			#elementActionsBoxNoEnd($element $search_field $search_value $user $item)
 
-			#addCustomScreens("$element" "actionsBox")
-		</TD>
-	</TR>
-	
-	<TR><TD colspan=2>
-	#set($existing = $om.getOut_file())
-#if ($existing.size() > 0)
-#set($imageCount=0)
-<TABLE>
- <TR>
-		<TD colspan="3" align="left"><font face="$ui.sansSerifFonts" size="4" style="line-height:20px;"><b>Key Images</b></font></TD>
- </TR>
- <TR>
- #foreach($existingF in $existing)
-  #foreach($file in $existingF.getCorrespondingFiles($mr.getArchivePath()))
-   <TD valign="top"><b>$!existingF.getLabel()</b><br><IMG src="/data/archive/projects/$mr.getProject()/subjects/$mr.getSubjectId()/experiments/$mr.getId()/assessors/$!om.getId()/resources/$!existingF.getProperty('xnat_abstractResource_id')/files/$!file.getName()"/></TD>
-   
-   #set($imageCount=$imageCount+1)
-   #if($imageCount==3)
-     #set($imageCount=0)
-     </TR><TR>
-   #end 
-  #end
- #end
- </TR>
-</TABLE>
-#end
-	</TD></TR>
-	<TR><TD colspan=2>
-		<TABLE width="100%">
-			<TR>
-				<TD align="left" style="line-height:12px;"><font face="$ui.sansSerifFonts" size="1">Important: Please note the above radiological assessment was conducted for research purposes only and may not have included images appropriate to clinical assessment.</font></TD>
-			</TR>
-		</TABLE>
-	</TD></TR>
+<script type="text/javascript" src="$content.getURI("scripts/BasePopup.js")"></script>
+<script type="text/javascript" src="$content.getURI("scripts/FileViewer.js")"></script>
+<script type="text/javascript">
+    var _a = [];
+
+    _a.push({
+        "label": window.available_elements_getByName("$om.getXSIType()").singular +" $!om.getLabel() ($!om.getId())",
+        "ru":"/data/projects/$project/subjects/$om.getSubjectId()/experiments/$!item.getStringProperty("sni:sniData/imageSession_ID")/assessors/$om.getId()",
+        "redirect":serverRoot+"/data/experiments/$!item.getStringProperty("sni:sniData/imageSession_ID")?format=html",
+        canRead:true,
+        checked:true,
+        xsiType:window.available_elements_getByName("$om.getXSIType()").singular,date:"$!om.getDate()",
+        primary_label:"$!om.getIdentifier($project)"
+    });
+
+    var obj={};
+    obj.uri=serverRoot + "/REST/experiments/$!om.getImagesessionId()/assessors/$!om.getId()";
+    obj.refresh = serverRoot + "/data/services/refresh/catalog?options=" + encodeURIComponent("populateStats,append,delete,checksum") + "&XNAT_CSRF=" + csrfToken + "&resource=/archive/experiments/$!om.getId()";
+    obj.objectId = "$!om.getId()";
+    obj.objectType = "assessor";
+    obj.categories={};
+    obj.categories.ids=[];
+
+		#if($item.isActive() || $item.isQuarantine())
+			#if ($turbineUtils.canEdit($user, $item))
+            obj.canEdit=true;
+			#else
+            obj.canEdit=false;
+			#end
+			#if ($turbineUtils.canDelete($user, $item))
+            obj.canDelete=true;
+			#else
+            obj.canDelete=false;
+			#end
+		#else
+        obj.canEdit=false;
+        obj.canDelete=false;
+		#end
+
+		#if($om.getSortedScans().size()>0)
+        obj.categories.ids.push("scans");
+        obj.categories["scans"]=new Array();
+			#foreach($scan in $om.getSortedScans())
+            obj.categories["scans"].push({id:"$scan.getId()",label:"$!scan.getId() $!scan.getType()"});
+			#end
+		#end
+
+		#if($om.getReconstructions_reconstructedimage().size()>0)
+        obj.categories.ids.push("reconstructions");
+        obj.categories["reconstructions"]=new Array();
+			#foreach($recon in $om.getReconstructions_reconstructedimage())
+            obj.categories["reconstructions"].push({id:"$recon.getId()",label:"$!recon.getId() $!recon.getType()"});
+			#end
+		#end
+
+		#if($om.getMinimalLoadAssessors().size()>0)
+        obj.categories.ids.push("assessors");
+        obj.categories["assessors"]=new Array();
+			#foreach($assessor in $om.getMinimalLoadAssessors())
+            var element_name = window.available_elements_getByName("$!assessor.getXSIType()");
+            if(undefined != element_name && null != element_name){
+                obj.categories["assessors"].push({id:"$assessor.getId()",label:"$!assessor.getLabel() " + element_name.singular});
+            }else{
+                obj.categories["assessors"].push({id:"$assessor.getId()",label:"$!assessor.getLabel() $!assessor.getXSIType()"});
+            }
+			#end
+		#end
+
+    obj.isImageSession=false;
+    window.viewer=new FileViewer(obj);
+
+    function showFiles(){
+        window.viewer.render();
+    }
+</script>
+<style type="text/css">
+    .icon-of { display:block; height: 19px; padding-left: 20px; background: transparent url($content.getURI("scripts/yui/build/treeview/assets/img/folders/of.gif")) no-repeat;}
+    .icon-f { display:block; font-size:11px; height: 17px; padding-left: 4px;}
+    .icon-cf { display:block; height: 19px; padding-left: 20px; background: transparent url($content.getURI("scripts/yui/build/treeview/assets/img/folders/cf.gif")) no-repeat;}
+    .ygtvcheck0 { background: url($content.getURI("scripts/yui/build/treeview/assets/img/check/check0.gif")) 0 0 no-repeat; width:16px; cursor:pointer }
+    .ygtvcheck1 { background: url($content.getURI("scripts/yui/build/treeview/assets/img/check/check1.gif")) 0 0 no-repeat; width:16px; cursor:pointer }
+    .ygtvcheck2 { background: url($content.getURI("scripts/yui/build/treeview/assets/img/check/check2.gif")) 0 0 no-repeat; width:16px; cursor:pointer }
+</style>
+
+<h2 class="edit_title">Adult Radiological Assessment</h2>
+<p>$item.getProperty("ID") / $item.getProperty("label")</p>
+
+<TABLE width="100%" align="left" valign="top" border=0>
+    <TR>
+        <TD width="600" align="left">
+
+            <TABLE align="left" width="100%">
+            <TR>
+                <TD>
+                    <HR>
+                    <TABLE align="left">
+						#parse($turbineUtils.getTemplateName("_summary",$om.getXSIType(),$project))
+                    </TABLE>
+                </TD>
+            </TR>
+            <TR>
+                <TD>
+                    <HR>
+                    <TABLE>
+                        <TR><TH valign="top" align="left" width=200>Reader:</TH><TD>$!om.getProperty("rad:radiologyReadData.reader")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Exam:</TH><TD>$!om.getProperty("rad:radiologyReadData.exam")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>History:</TH><TD>$!om.getProperty("rad:radiologyReadData.history")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Technique:</TH><TD>$!om.getProperty("rad:radiologyReadData.technique")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Comparison:</TH><TD>$!om.getProperty("rad:radiologyReadData.comparison")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Hippocampal Atrophy:</TH><TD>$!om.getProperty("rad:radiologyReadData.hippocampal_atrophy")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Leukoaraiosis:</TH><TD>$!om.getProperty("rad:radiologyReadData.leukoaraiosis")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Cortical Atrophy:</TH><TD>$!om.getProperty("rad:radiologyReadData.cortical_atrophy")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Large Infarct:</TH><TD>$!om.getProperty("rad:radiologyReadData.large_infarcts")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Small Infarct (<1 cm):</TH><TD>$!om.getProperty("rad:radiologyReadData.small_infarcts")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Microbleeds:</TH><TD>$!om.getProperty("rad:radiologyReadData.microbleeds")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Site of Microbleeds:</TH><TD>$!om.getProperty("rad:radiologyReadData.site_microbleeds")</TD></TR>
+					##                          <TR><TH valign="top" align="left" width=200>Lacunes:</TH><TD>$!om.getProperty("rad:radiologyReadData.lacunes")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Other Significant Findings:</TH><TD>$!om.getBooleanProperty("rad:radiologyReadData.other_significant_findings")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Additional Findings:</TH><TD>$!om.getProperty("rad:radiologyReadData.finding")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Aging Changes:</TH><TD>$!om.getProperty("rad:radiologyReadData.aging_changes")</TD></TR>
+                        <TR><TH valign="top" align="left" width=200>Diagnosis/Impression:</TH><TD>$!om.getProperty("rad:radiologyReadData.diagnosis")</TD></TR>
+						#if($item.getProperty("rad:radiologyReadData/finding/normal_status")==1)
+                            <TR><TH valign="top" align="left" width=200>Status:</TH><TD>normal</TD></TR>
+						#else
+                            <TR><TH valign="top" align="left" width=200>Status:</TH><TD>abnormal</TD></TR>
+						#end
+                        <TR><TH valign="top" align="left" width=200>Recommend Further Evaluation:</TH><TD>$!om.getBooleanProperty("rad:radiologyReadData.followup_recommended")</TD></TR>
+                    </TABLE>
+                </TD>
+            </TR>
+            <TR>
+                <TD>
+                    <HR>
+                    <TABLE>
+                    </TABLE>
+                </TD>
+            </TR>
+            </TABLE>
+        </TD>
+        <TD valign="top" align="right">
+			#elementActionsBoxNoEnd($element $search_field $search_value $user $item)
+            #addCustomScreens("$element" "actionsBox")
+        </TD>
+    </TR>
+
+    <TR><TD colspan=2>
+		#set($existing = $om.getOut_file())
+		#if ($existing.size() > 0)
+			#set($imageCount=0)
+            <TABLE>
+                <TR>
+                    <TD colspan="3" align="left"><font face="$ui.sansSerifFonts" size="4" style="line-height:20px;"><b>Key Images</b></font></TD>
+                </TR>
+            <TR>
+				#foreach($existingF in $existing)
+					#foreach($file in $existingF.getCorrespondingFiles($mr.getArchivePath()))
+                        <TD valign="top"><b>$!existingF.getLabel()</b><br><IMG src="/data/archive/projects/$mr.getProject()/subjects/$mr.getSubjectId()/experiments/$mr.getId()/assessors/$!om.getId()/resources/$!existingF.getProperty('xnat_abstractResource_id')/files/$!file.getName()"/></TD>
+
+						#set($imageCount=$imageCount+1)
+						#if($imageCount==3)
+							#set($imageCount=0)
+                        </TR><TR>
+						#end
+					#end
+				#end
+            </TR>
+            </TABLE>
+		#end
+    </TD></TR>
+    <TR><TD colspan=2>
+        <TABLE width="100%">
+            <TR>
+                <TD align="left" style="line-height:12px;"><font face="$ui.sansSerifFonts" size="1">Important: Please note the above radiological assessment was conducted for research purposes only and may not have included images appropriate to clinical assessment.</font></TD>
+            </TR>
+        </TABLE>
+    </TD></TR>
 </TABLE>
