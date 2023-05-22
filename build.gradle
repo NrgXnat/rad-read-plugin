@@ -29,12 +29,13 @@ buildscript {
     }
     dependencies {
         classpath "io.spring.gradle:dependency-management-plugin:1.0.6.RELEASE"
+        classpath "net.linguica.gradle:maven-settings-plugin:0.5"  
         classpath "org.nrg.xnat.build:xnat-data-builder:${vXnat}"
     }
 }
 
 group "org.nrg.xnat.plugin"
-version "1.0.3-SNAPSHOT"
+version "1.0.3"
 
 apply plugin: "io.spring.dependency-management"
 apply plugin: "groovy"
@@ -45,6 +46,8 @@ apply plugin: "maven-publish"
 apply plugin: "idea"
 apply plugin: "eclipse"
 apply plugin: "xnat-data-builder"
+apply plugin: 'net.linguica.maven-settings'
+
 
 repositories {
     mavenLocal()
@@ -155,17 +158,10 @@ publishing.publications {
 
 publishing.repositories {
     maven {
-        credentials {
-            // These properties must be set in the ~/.gradle/gradle.properties file or passed on the Gradle command
-            // line in the form -PrepoUsername=foo -PrepoPassword=bar.
-            username propertyWithDefault("repoUsername", "username")
-            password propertyWithDefault("repoPassword", "password")
-        }
-        if (project.version.endsWith("-SNAPSHOT")) {
-            url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot-local"
-        } else {
-            url "https://nrgxnat.jfrog.io/nrgxnat/libs-release-local"
-        }
+        name "Radiologics"
+        def releasesRepoUrl =  "https://maven.dev.radiologics.com/repository/internal/"
+        def snapshotsRepoUrl = "https://maven.dev.radiologics.com/repository/snapshots/"
+        url = version.endsWith('SNAPSHOT') ? snapshotsRepoUrl : releasesRepoUrl            
     }
 }
 
