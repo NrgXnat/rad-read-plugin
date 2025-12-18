@@ -1,10 +1,10 @@
-# XNAT 1.7 Rad Read Plugin #
+# XNAT Rad Read Plugin #
 
-This is the XNAT 1.7 Rad Read Plugin. It adds the Radiological Assessment data type.
+This is the XNAT Rad Read Plugin. It adds the Radiological Assessment data type.
 
 # Building #
 
-To build the XNAT 1.7 Rad Read plugin:
+To build the XNAT Rad Read plugin:
 
 1. If you haven't already, clone this repository and cd to the newly cloned folder.
 1. Build the plugin: `./gradlew jar` (on Windows, you can use the batch file: `gradlew.bat jar`). This should build the plugin in the file **build/libs/cnda-radread-plugin-1.0.0.jar** (the version may differ based on updates to the code).

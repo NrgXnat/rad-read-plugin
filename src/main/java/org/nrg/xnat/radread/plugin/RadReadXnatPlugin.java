@@ -18,7 +18,7 @@ import org.springframework.context.annotation.ComponentScan;
 
 @XnatPlugin(
         value = "radreadPlugin",
-        name = "XNAT 1.7 Rad Read Plugin",
+        name = "XNAT Rad Read Plugin",
         description = "Datatype definition for Radiology Reads as image assessors",
         entityPackages = "org.nrg.xnat.radread",
         version = "",
