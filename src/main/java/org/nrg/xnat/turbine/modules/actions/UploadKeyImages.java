@@ -1,7 +1,6 @@
 package org.nrg.xnat.turbine.modules.actions;
 
-import java.io.File;
-
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.fileupload.FileItem;
 import org.apache.turbine.util.RunData;
 import org.apache.turbine.util.parser.ParameterParser;
@@ -19,8 +18,10 @@ import org.nrg.xft.event.persist.PersistentWorkflowUtils;
 import org.nrg.xft.security.UserI;
 import org.nrg.xnat.utils.WorkflowUtils;
 
-public class UploadKeyImages extends SecureAction {
+import java.io.File;
 
+@Slf4j
+public class UploadKeyImages extends SecureAction {
     /* (non-Javadoc)
      * @see org.apache.turbine.modules.actions.VelocitySecureAction#doPerform(org.apache.turbine.util.RunData, org.apache.velocity.context.Context)
      */
@@ -35,13 +36,11 @@ public class UploadKeyImages extends SecureAction {
             //byte[] bytes = params.getUploadData();
             //grab the FileItems available in ParameterParser
             FileItem fi = params.getFileItem("image_archive");
-            if (fi != null)
-            {
+            if (fi != null) {
                 String filename = fi.getName();                
                 
                 XnatImageassessordata rad = new XnatImageassessordata(radI);
                 XnatImagesessiondata img = rad.getImageSessionData();
-                
                               
                 String archivePath = img.getArchivePath();
                 
@@ -54,22 +53,23 @@ public class UploadKeyImages extends SecureAction {
                 
                 File dest = new File(archivePath);
                 dest.mkdirs();
-                
-                
                                 
                 //BUILD TEMPORARY PATH
 
                 UserI user = TurbineUtils.getUser(data);
                 
-                System.out.println("Uploading file.");
+                log.debug("Uploading file {}.", filename);
+
                 //upload file
-                
-                
                 int index = filename.lastIndexOf("\\");
-                if (index< filename.lastIndexOf("/"))index = filename.lastIndexOf("/");
-                if(index>0)filename = filename.substring(index+1);
+                if (index < filename.lastIndexOf("/")) {
+                    index = filename.lastIndexOf("/");
+                }
+                if (index > 0) {
+                    filename = filename.substring(index+1);
+                }
                 
-                File uploaded = new File(archivePath + filename) ;
+                File uploaded = new File(archivePath + filename);
                 fi.write(uploaded);
 
                 String label = data.getParameters().getString("label");
@@ -83,7 +83,7 @@ public class UploadKeyImages extends SecureAction {
                 
                 rad.save(user, true, true,wrk.buildEvent());
                 
-                System.out.println("File Upload Complete.");
+                log.debug("File upload {} complete.", filename);
                            
                 data.setMessage("File Uploaded.");
                 TurbineUtils.SetSearchProperties(data,radI);
@@ -98,5 +98,4 @@ public class UploadKeyImages extends SecureAction {
             error(e,data);
         }
     }
-
 }

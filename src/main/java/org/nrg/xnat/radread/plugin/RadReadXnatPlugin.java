@@ -9,6 +9,7 @@
 
 package org.nrg.xnat.radread.plugin;
 
+import lombok.extern.slf4j.Slf4j;
 import org.nrg.framework.annotations.XnatDataModel;
 import org.nrg.framework.annotations.XnatPlugin;
 import org.nrg.xdat.bean.RadRadiologyreaddataBean;
@@ -26,5 +27,6 @@ import org.springframework.context.annotation.ComponentScan;
                 singular = "Radiology Read",
                 plural = "Radiology Reads"
         )})
+@Slf4j
 public class RadReadXnatPlugin {
 }

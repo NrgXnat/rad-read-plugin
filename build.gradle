@@ -9,74 +9,43 @@
  
 buildscript {
     ext {
-        vXnat = "1.8.3"
-    }
-    repositories {
-        mavenLocal()
-        maven {
-            url "https://plugins.gradle.org/m2/"
-        }
-        jcenter()
-        mavenCentral()
-        maven {
-            url "https://nrgxnat.jfrog.io/nrgxnat/libs-release"
-            name "XNAT Release Repository"
-        }
-        maven {
-            url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot"
-            name "XNAT Snapshot Repository"
-        }
-    }
-    dependencies {
-        classpath "io.spring.gradle:dependency-management-plugin:1.0.6.RELEASE"
-        classpath "net.linguica.gradle:maven-settings-plugin:0.5"  
-        classpath "org.nrg.xnat.build:xnat-data-builder:${vXnat}"
+        vXnat = "1.9.3"
     }
 }
 
-group "org.nrg.xnat.plugin"
-version "1.1.0-SNAPSHOT"
+plugins {
+    id "eclipse"
+    id "idea"
+    id "java-library"
+    id "maven-publish"
+    id "com.palantir.git-version" version "3.4.0"
+    id "io.freefair.lombok" version "8.14.3"
+    id "net.linguica.maven-settings" version "0.5"
+    id "org.nrg.xnat.build.xnat-data-builder" version "${vXnat}"
+    id "io.spring.dependency-management" version "1.1.7"
+}
 
-apply plugin: "io.spring.dependency-management"
-apply plugin: "groovy"
-apply plugin: "java"
-apply plugin: "jacoco"
-apply plugin: "maven"
-apply plugin: "maven-publish"
-apply plugin: "idea"
-apply plugin: "eclipse"
-apply plugin: "xnat-data-builder"
-apply plugin: 'net.linguica.maven-settings'
-
+group = "org.nrg.xnat.plugin"
+version = "1.1.0-SNAPSHOT"
+description = "XNAT Radiology Read Plugin"
 
 repositories {
     mavenLocal()
-    maven {
-        url "https://www.dcm4che.org/maven2/"
-        name "dcm4che Maven Repository"
-    }
-    maven {
-        url "http://maven.imagej.net/content/groups/public"
-        name "ImageJ Maven Repository"
-    }
-    jcenter()
     mavenCentral()
-    maven {
-        url "https://nrgxnat.jfrog.io/nrgxnat/libs-release"
-        name "XNAT Release Repository"
-    }
-    maven {
-        url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot"
-        name "XNAT Snapshot Repository"
-    }
-    maven {
-        url "https://nrgxnat.jfrog.io/nrgxnat/ext-release"
-        name "XNAT External Release Repository"
-    }
+    maven { url = "https://nrgxnat.jfrog.io/nrgxnat/libs-release" }
+    maven { url = "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot" }
+    maven { url = "https://maven.dcm4che.org" }
+    maven { url = "https://maven.imagej.net/content/groups/public" }
 }
 
-sourceCompatibility = 1.8
-targetCompatibility = 1.8
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+configurations {
+    implementation.extendsFrom(implementAndInclude)
+}
 
 dependencyManagement.imports {
     mavenBom "org.nrg:parent:${vXnat}"
@@ -85,87 +54,111 @@ dependencyManagement.imports {
 idea {
     module {
         inheritOutputDirs = false
-        outputDir = compileJava.destinationDir
-        testOutputDir = compileTestJava.destinationDir
-    }
-}
-
-jacoco {
-    toolVersion = dependencyManagement.importedProperties["jacoco.version"] as String
-}
-
-jacocoTestReport {
-    dependsOn test
-    reports {
-        xml.enabled = false
-        csv.enabled = false
-        html.destination file("${buildDir}/jacocoHtml")
+        outputDir = compileJava.destinationDirectory.get().asFile
+        testOutputDir = compileTestJava.destinationDirectory.get().asFile
     }
 }
 
 sourceSets {
     main {
         java {
-            srcDir "src/main/java"
             srcDir "build/xnat-generated/src/main/java"
         }
         resources {
-            srcDir "src/main/resources"
             srcDir "build/xnat-generated/src/main/resources"
         }
     }
 }
 
 dependencies{
-    compile "org.nrg.xnat:web"
-    compile "org.nrg.xnat:xnat-data-models"
-    compile "org.nrg.xdat:core"
-    compile "org.nrg:framework"
-    compile "org.apache.commons:commons-lang3"
-    compile(group: "turbine", name: "turbine") {
-        exclude group: "*"
-    }
-    compile "org.apache.velocity:velocity"
-    compile "commons-fileupload:commons-fileupload"
-    compile "com.lowagie:itext"
-    compile "log4j:log4j"
-    runtime "org.springframework:spring-web"
-    runtime "io.springfox:springfox-swagger-ui"
-    testCompile "junit:junit"
-    testCompile "org.springframework:spring-test"
+    api platform("org.nrg:parent:${vXnat}")
+
+    implementation platform("org.nrg:parent:${vXnat}")
+
+    implementation "org.nrg.xnat:web"
+    implementation "org.nrg.xdat:core"
 }
 
+// Pulls in the Jenkins BUILD_NUMBER environment variable if available.
 def buildDate = new Date()
 def buildNumber = System.getenv().BUILD_NUMBER?.toInteger() ?: "Manual"
+def isDirty, branchName, gitHash, gitHashFull, commitDistance, lastTag, isCleanTag
 
-logger.info "Build-Date:   ${buildDate}"
-logger.info "Build-Number: ${buildNumber}"
+try {
+    def gitDetails = versionDetails()
+    isDirty = gitVersion().endsWith ".dirty"
+    branchName = gitDetails.branchName ?: "Unknown"
+    gitHash = gitDetails.gitHash
+    gitHashFull = gitDetails.gitHashFull
+    commitDistance = gitDetails.commitDistance
+    lastTag = gitDetails.lastTag
+    isCleanTag = gitDetails.isCleanTag
+} catch (IllegalArgumentException ignored) {
+    logger.info "Got an error trying to read VCS metadata from git. It's possible this project is not under VCS control. Using placeholder values for manifest entries."
+    isDirty = true
+    branchName = "Unknown"
+    gitHash = "None"
+    gitHashFull = "None"
+    commitDistance = 0
+    lastTag = "None"
+    isCleanTag = false
+}
+
+compileJava {
+    dependsOn xnatDataBuilder
+    options.fork = false
+}
 
 jar {
-    baseName "cnda-rad-read"
+    doLast {
+        if (!gradle.taskGraph.hasTask(":xnatPluginJar")) {
+            logger.warn "WARNING: You should generally run xnatPluginJar instead of jar task for this plugin"
+        }
+    }
+}
+
+tasks.register("xnatPluginJar", Jar) {
+    zip64 = true
+    archiveClassifier = "xpl"
+    from {
+        configurations.implementAndInclude.collect { it.isDirectory() ? it : zipTree(it) }
+    } {
+        exclude "META-INF/*.SF"
+        exclude "META-INF/*.DSA"
+        exclude "META-INF/*.RSA"
+    }
+    with jar
+}
+
+tasks.withType(Jar).configureEach {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     manifest {
-        attributes "Application-Name": "CNDA Rad Read Plugin",
+        attributes "Application-Name": project.description,
                 "Build-Date": buildDate,
-                "Build-Number": buildNumber
+                "Build-Number": buildNumber,
+                "Implementation-Version": project.version,
+                "Implementation-Sha": gitHash,
+                "Implementation-Sha-Full": gitHashFull,
+                "Implementation-Commit": commitDistance,
+                "Implementation-LastTag": lastTag,
+                "Implementation-Branch": branchName,
+                "Implementation-CleanTag": isCleanTag,
+                "Implementation-Dirty": isDirty
     }
 }
 
-publishing.publications {
-    mavenJava(MavenPublication) {
-        from components.java
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+        }
     }
-}
 
-publishing.repositories {
-    maven {
-        name "Radiologics"
-        def releasesRepoUrl =  "https://maven.dev.radiologics.com/repository/internal/"
-        def snapshotsRepoUrl = "https://maven.dev.radiologics.com/repository/snapshots/"
-        url = version.endsWith('SNAPSHOT') ? snapshotsRepoUrl : releasesRepoUrl            
+    repositories {
+        maven {
+            name = "Radiologics"
+            url = "https://maven.dev.radiologics.com/repository/${version.endsWith("SNAPSHOT") ? "internal" : "snapshots"}"
+        }
     }
-}
-
-def propertyWithDefault(String name, Object value) {
-    hasProperty(name) ? property(name) : value
 }
 

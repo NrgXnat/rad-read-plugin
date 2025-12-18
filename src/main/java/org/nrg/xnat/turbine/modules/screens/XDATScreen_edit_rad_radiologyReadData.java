@@ -1,4 +1,6 @@
 package org.nrg.xnat.turbine.modules.screens;
+
+import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.turbine.util.RunData;
 import org.apache.velocity.context.Context;
@@ -24,8 +26,8 @@ import java.util.Hashtable;
  * @author XDAT
  *
  */
+@Slf4j
 public class XDATScreen_edit_rad_radiologyReadData extends EditScreenA {
-	static org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(XDATScreen_edit_rad_radiologyReadData.class);
 	/* (non-Javadoc)
 	 * @see org.nrg.xdat.turbine.modules.screens.EditScreenA#getElementName()
 	 */
@@ -140,12 +142,13 @@ public class XDATScreen_edit_rad_radiologyReadData extends EditScreenA {
             
             
         } catch (XFTInitException e) {
-            logger.error("",e);
+            log.error("",e);
         } catch (ElementNotFoundException e) {
-            logger.error("",e);
+            log.error("",e);
         } catch (FieldNotFoundException e) {
-            logger.error("",e);
+            log.error("",e);
         } catch (Exception e) {
-            logger.error("",e);
+            log.error("",e);
         }
-	}}
+	}
+}
