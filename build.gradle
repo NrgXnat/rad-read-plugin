@@ -9,7 +9,17 @@
  
 buildscript {
     ext {
-        vXnat = "1.9.3"
+        vXnat = "1.10.1-SNAPSHOT"
+    }
+    repositories {
+        mavenLocal()
+        maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-release" }
+        maven { url "https://nrgxnat.jfrog.io/nrgxnat/libs-snapshot" }
+        mavenCentral()
+    }
+    dependencies {
+        // xnat-data-builder needs core XNAT schemas on its classpath to resolve xs:import xnat.xsd
+        classpath "org.nrg.xnat:xnat-data-models:${vXnat}"
     }
 }
 
@@ -39,8 +49,8 @@ repositories {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
-    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 configurations {
@@ -77,6 +87,33 @@ dependencies{
 
     implementation "org.nrg.xnat:web"
     implementation "org.nrg.xdat:core"
+
+    // Compile-only deps that xnat-web no longer surfaces on consumer compileClasspath in monorepo 1.10.1+
+    implementation("turbine:turbine") {
+        exclude group: "commons-dbcp"
+        exclude group: "commons-email"
+        exclude group: "commons-pool"
+        exclude group: "fulcrum"
+        exclude group: "javax.activation", module: "activation"
+        exclude group: "javax.mail"
+        exclude group: "javax.servlet"
+        exclude group: "jython"
+        exclude group: "xalan"
+        exclude group: "xml-apis"
+        exclude group: "log4j", module: "log4j"
+        exclude group: "berkeleydb"
+        exclude group: "javax.sql"
+        exclude group: "jndi"
+        exclude group: "mysql"
+        exclude group: "tomcat"
+        exclude group: "xerces"
+        exclude group: "velocity", module: "texen"
+        exclude group: "jamon", module: "jamon"
+    }
+    compileOnly("org.apache.velocity:velocity") { transitive = false }
+    compileOnly "javax.servlet:javax.servlet-api"
+    compileOnly "com.lowagie:itext"
+    implementation "log4j:log4j:1.2.17"
 }
 
 // Pulls in the Jenkins BUILD_NUMBER environment variable if available.
@@ -119,7 +156,7 @@ jar {
 
 tasks.register("xnatPluginJar", Jar) {
     zip64 = true
-    archiveClassifier = "xpl"
+    archiveClassifier.set("xpl")
     from {
         configurations.implementAndInclude.collect { it.isDirectory() ? it : zipTree(it) }
     } {
