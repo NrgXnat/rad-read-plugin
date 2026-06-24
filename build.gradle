@@ -20,7 +20,7 @@ buildscript {
     dependencies {
         // xnat-data-builder needs core XNAT schemas on its classpath to resolve xs:import xnat.xsd.
         // xnat-web bundles the core schemas in monorepo 1.10+ (xnat-data-models is unmaintained on JFrog).
-        classpath "org.nrg.xnat:web:${vXnat}"
+        classpath("org.nrg.xnat:web:${vXnat}") { transitive = false }
     }
 }
 
